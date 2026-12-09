@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#070611">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<title>Earning Support</title>
+<style>
+:root{--gold:#ffd45b;--pink:#ed55ff;--blue:#38d9ff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#fff;background:radial-gradient(ellipse at 50% 0%,#33204d 0,#100d21 42%,#05050b 100%);font-family:system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#fff9 1px,transparent 1px);background-size:37px 37px;opacity:.18}
+.wrap{max-width:520px;margin:auto;padding:22px 16px 34px;position:relative}
+.brand{text-align:center;font-weight:900;font-size:clamp(25px,7vw,36px);font-style:italic;letter-spacing:-1px;text-shadow:0 0 12px #9b54ff,0 0 24px #f7c85a}
+.brand span{color:var(--gold)}.sub{text-align:center;color:#d8cde8;margin:6px 0 20px;font-size:13px;letter-spacing:2px}
+.hero{border:1px solid #e8bd57;border-radius:24px;padding:24px 16px 20px;background:linear-gradient(145deg,#211432dd,#080912f2);box-shadow:0 0 22px #dcae4d45,inset 0 0 20px #9e4dff20;text-align:center}
+.clock-scene{height:185px;display:grid;place-items:center;position:relative}
+.clock{width:118px;height:118px;border-radius:50%;position:relative;background:radial-gradient(circle at 35% 28%,#fff6c5,#ffd34d 36%,#b87513 75%,#613508);border:7px solid #fff0a6;box-shadow:0 0 0 5px #a86d1c,0 0 28px #ffcc43, inset 0 -9px 13px #7d450b;animation:bounce 1.25s ease-in-out infinite}
+.clock:before{content:"";position:absolute;width:8px;height:34px;border-radius:8px;background:#301d0b;left:50%;top:22px;transform:translateX(-50%) rotate(0deg);transform-origin:bottom}
+.clock:after{content:"";position:absolute;width:28px;height:7px;border-radius:8px;background:#301d0b;left:50%;top:51px;transform:translateX(-2px) rotate(-20deg);transform-origin:left}
+.face{position:absolute;left:0;right:0;bottom:24px;font-size:17px;color:#2b1705;font-weight:900}
+.hand{position:absolute;width:13px;height:38px;background:linear-gradient(#ffeaa0,#bd781a);border:2px solid #fff0a5;border-radius:12px;top:46px;left:-17px;transform:rotate(-35deg);animation:wave .6s ease-in-out infinite alternate}
+.hand.right{left:auto;right:-17px;transform:rotate(35deg);animation-delay:.3s}
+.leg{position:absolute;width:12px;height:30px;border-radius:10px;background:linear-gradient(#ffeaa0,#a86112);bottom:-28px;left:29px;transform:rotate(18deg)}
+.leg.right{left:auto;right:29px;transform:rotate(-18deg)}
+.spark{position:absolute;color:var(--gold);font-size:22px;animation:twinkle 1.5s infinite}.s1{left:12%;top:20px}.s2{right:13%;top:35px;animation-delay:.4s}.s3{right:24%;bottom:15px;animation-delay:.8s}
+@keyframes bounce{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-18px) rotate(3deg)}}@keyframes wave{to{transform:rotate(45deg)}}@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.6)}50%{opacity:1;transform:scale(1.35)}}
+.welcome{font-family:Georgia,serif;font-style:italic;font-weight:900;font-size:34px;color:#ffe28a;text-shadow:0 0 15px #ffb82e;margin:4px 0}
+.tag{color:#e7d9ff;font-weight:700;margin:6px 0 0}.hint{font-size:13px;color:#bdb0d0;margin:7px 0 0}
+.channels{display:grid;gap:13px;margin-top:20px}
+.card{position:relative;overflow:hidden;border-radius:18px;padding:15px 13px;display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:10px;background:linear-gradient(110deg,#092b50,#11142b 62%,#1c1235);border:1px solid #40dfff;box-shadow:0 0 15px #20caff35}
+.card:nth-child(2){background:linear-gradient(110deg,#3c1251,#17112d 65%,#281044);border-color:#e36cff;box-shadow:0 0 15px #d64cff35}
+.card:nth-child(3){background:linear-gradient(110deg,#59200d,#1b1024 65%,#3b1238);border-color:#ffb94e;box-shadow:0 0 15px #ff9d3835}
+.logo{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#080b1b;border:2px solid var(--gold);font-size:25px;box-shadow:0 0 12px #ffcb53}
+.name{font-weight:900;font-style:italic;font-size:16px;line-height:1.2}.desc{font-size:11px;color:#ddd0e8;margin-top:5px;line-height:1.35}
+.join{border:0;border-radius:22px;padding:10px 12px;background:linear-gradient(#fff0a4,#ffbd27 60%,#d77b09);color:#241300;font-weight:950;font-size:11px;white-space:nowrap;box-shadow:0 3px 0 #8e4d06,0 0 13px #ffc63c80}
+.footer{text-align:center;color:#c7b9d8;font-size:11px;margin:18px 0 0}.footer b{color:#ffdc7b}
+#returnView{display:none;text-align:center;padding:32px 14px}.backclock{font-size:68px;animation:bounce 1.2s infinite}
+@media(max-width:380px){.card{grid-template-columns:43px 1fr auto;gap:7px;padding:12px 9px}.logo{width:40px;height:40px}.join{font-size:10px;padding:9px 9px}.name{font-size:14px}}
+</style></head>
+<body><main class="wrap">
+<div class="brand">👑 Earning <span>Support</span></div><div class="sub">OFFICIAL TELEGRAM NETWORK</div>
+<section id="mainView">
+<div class="hero">
+<div class="clock-scene"><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span>
+<div class="clock"><div class="hand"></div><div class="hand right"></div><div class="leg"></div><div class="leg right"></div><div class="face">◡</div></div></div>
+<div class="welcome">Welcome!</div><div class="tag">✨ Welcome to Our Official Network ✨</div>
+<div class="hint">Offers • Cashback • Rewards • Shopping Deals</div>
+</div>
+<div class="channels">
+<div class="card"><div class="logo">✈️</div><div><div class="name">Earning Support</div><div class="desc">Online Earning, Refer & Earn, Exclusive Loots</div></div><button class="join" onclick="openChannel(0)">JOIN ↗</button></div>
+<div class="card"><div class="logo">📣</div><div><div class="name">Second Channel</div><div class="desc">Important Updates & Alerts</div></div><button class="join" onclick="openChannel(1)">JOIN ↗</button></div>
+<div class="card"><div class="logo">🛍️</div><div><div class="name">Shopping Channel</div><div class="desc">Shopping Offers, Deals & Cashback</div></div><button class="join" onclick="openChannel(2)">JOIN ↗</button></div>
+</div><div class="footer">💛 <b>Join Now & Never Miss Any Deal!</b> 💛<br>Powered by Earning Support</div>
+</section>
+<section id="returnView"><div class="backclock">⏰</div><div class="welcome">Welcome Back!</div><p>Choose another channel below.</p><button class="join" onclick="showMain()">SHOW CHANNELS</button></section>
+</main>
+<script>
+const tg=window.Telegram?.WebApp;
+if(tg){tg.ready();tg.expand();try{tg.setHeaderColor("#090713");tg.setBackgroundColor("#090713")}catch(e){}}
+const urls=["https://t.me/+riDyZeq4lT80Yjk9","https://t.me/+nanGbPQoPMozNDM1","https://t.me/DailyOfferBazaar"];
+function openChannel(i){
+ document.getElementById("mainView").style.display="none";
+ document.getElementById("returnView").style.display="block";
+ if(tg){tg.openTelegramLink(urls[i]);}
+ else{window.open(urls[i],"_blank");}
+}
+function showMain(){document.getElementById("returnView").style.display="none";document.getElementById("mainView").style.display="block";}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)showMain()});
+</script></body></html>
